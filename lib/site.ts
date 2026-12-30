@@ -1,4 +1,13 @@
-export const SITE_URL = 'https://www.hazel.rocks'
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hazel.rocks'
+).replace(/\/$/, '')
+
+/** GitHub project Pages are served from /hazel-wordle. */
+export const BASE_PATH = process.env.GITHUB_PAGES === 'true' ? '/hazel-wordle' : ''
+
+export function withBasePath(path: string) {
+  return `${BASE_PATH}${path}`
+}
 
 /** Full product name used in page titles / SEO. */
 export const SITE_NAME = 'Hazel Wordle'

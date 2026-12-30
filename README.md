@@ -2,6 +2,8 @@
 
 A science Wordle game where every solved word unlocks a real research paper and grows a hazel grove.
 
+Play it here: [https://funghf.github.io/hazel-wordle/](https://funghf.github.io/hazel-wordle/)
+
 ## Run locally
 
 ```bash

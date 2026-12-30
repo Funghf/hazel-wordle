@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { Jost } from 'next/font/google'
-import { APP_DISPLAY_NAME, SEO_DESCRIPTION, SEO_KEYWORDS, SITE_NAME, SITE_URL } from '@/lib/site'
+import { APP_DISPLAY_NAME, SEO_DESCRIPTION, SEO_KEYWORDS, SITE_NAME, SITE_URL, withBasePath } from '@/lib/site'
 import './globals.css'
 
 const jost = Jost({ subsets: ['latin'], variable: '--font-jost' })
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: APP_DISPLAY_NAME,
     statusBarStyle: 'black',
   },
-  manifest: '/manifest.json',
+  manifest: withBasePath('/manifest.webmanifest'),
   robots: {
     index: true,
     follow: true,
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: withBasePath('/favicon.svg'), type: 'image/svg+xml' },
+      { url: withBasePath('/favicon-32.png'), sizes: '32x32', type: 'image/png' },
+      { url: withBasePath('/favicon-48.png'), sizes: '48x48', type: 'image/png' },
     ],
-    shortcut: '/favicon-32.png',
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: withBasePath('/favicon-32.png'),
+    apple: [{ url: withBasePath('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     title: `${SITE_NAME} | Academic Science Wordle Game`,
