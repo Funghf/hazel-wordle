@@ -1,0 +1,466 @@
+/* Minimal CSS needed for the hazel-wordle UI.
+   We intentionally do NOT import hazel-wordle's Vite/Tailwind entry CSS,
+   because it isn't directly compatible with Next's Tailwind pipeline. */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Jost', var(--font-jost, 'Jost'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.015em;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+}
+
+.font-circular,
+.font-futura {
+  font-family: 'Jost', var(--font-jost, 'Jost'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-serif-academic {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono-letter {
+  font-family: 'Jost', 'JetBrains Mono', monospace;
+}
+
+@keyframes wordle-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes wordle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes wordle-bounce {
+  0%, 20% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
+  80%, 100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes wordle-flip-in {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.animate-pop {
+  animation: wordle-pop 0.15s ease-in-out forwards;
+}
+
+.animate-shake {
+  animation: wordle-shake 0.45s ease-in-out forwards;
+}
+
+.animate-bounce-win {
+  animation: wordle-bounce 0.8s ease-in-out forwards;
+}
+
+.animate-flip {
+  animation: wordle-flip-in 0.5s ease-in-out forwards;
+}
+
+@keyframes tree-grow {
+  0% {
+    transform: scale(0.92) translateY(6px);
+  }
+  50% {
+    transform: scale(1.08) translateY(-4px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes leaf-sprout {
+  0% {
+    transform: scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.3) rotate(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes flower-bloom {
+  0% {
+    transform: scale(0) rotate(-60deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.35) rotate(20deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes leaf-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(6deg) translateY(-2px);
+  }
+  75% {
+    transform: rotate(-6deg) translateY(1px);
+  }
+}
+
+@keyframes droplet-fall {
+  0% {
+    transform: translateY(-20px) scale(0.6);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  80% {
+    transform: translateY(12px) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(16px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes float-petal {
+  0% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-25px) rotate(45deg) translateX(8px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-50px) rotate(90deg) translateX(-6px);
+    opacity: 0;
+  }
+}
+
+.animate-tree-grow {
+  animation: tree-grow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-leaf-sprout {
+  animation: leaf-sprout 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-flower-bloom {
+  animation: flower-bloom 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 3s ease-in-out infinite;
+}
+
+.animate-droplet {
+  animation: droplet-fall 1.2s ease-in forwards;
+}
+
+.animate-float-petal {
+  animation: float-petal 2s ease-out forwards;
+}
+
+/* Wordle board — a centered block between header and keyboard */
+.wordle-board-shell {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wordle-board-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3px, 0.5dvh, 6px);
+  width: min(80%, 18rem);
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 5 / 6.35;
+  height: auto;
+}
+
+.wordle-board-row {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: clamp(3px, 0.5dvh, 6px);
+}
+
+.wordle-tile {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.875rem, 2.2dvh, 1.35rem);
+}
+
+@media (min-width: 1024px) {
+  .wordle-board-grid {
+    width: min(100%, 18rem);
+  }
+
+  .wordle-tile {
+    font-size: clamp(0.875rem, 1.9dvh, 1.3rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .wordle-board-grid {
+    width: min(88%, 18rem);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #404040;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Dark mode for common modal / sheet surfaces — true black */
+html.dark #grove-modal-card,
+html.dark #celebration-modal-card,
+html.dark #academic-study-card,
+html.dark #grove-story-card,
+html.dark [id$="-modal-card"],
+html.dark .hazel-modal-surface {
+  background-color: #000000 !important;
+  color: #f5f5f5;
+  border-color: #262626 !important;
+}
+
+/* Flatten light / tinted panel fills inside popups to black */
+html.dark #grove-modal-card [class*="bg-white"],
+html.dark #grove-modal-card [class*="bg-slate-50"],
+html.dark #grove-modal-card [class*="bg-emerald-50"],
+html.dark #grove-modal-card [class*="bg-amber-50"],
+html.dark #grove-modal-card [class*="bg-rose-50"],
+html.dark #celebration-modal-card [class*="bg-white"]:not(.bg-white\/10),
+html.dark #celebration-modal-card [class*="bg-slate-50"],
+html.dark #academic-study-card [class*="bg-rose-50"],
+html.dark #grove-story-card [class*="bg-white"],
+html.dark [id$="-modal-card"] [class*="bg-white"],
+html.dark [id$="-modal-card"] [class*="bg-slate-50"],
+html.dark [id$="-modal-card"] [class*="bg-emerald-50"] {
+  background-color: #000000 !important;
+  border-color: #262626 !important;
+}
+
+/* Study card: keep tinted panels readable (not forced to pure black) */
+html.dark #academic-study-card [class*="bg-slate-50"] {
+  background-color: #0a0a0a !important;
+  border-color: #262626 !important;
+}
+
+html.dark #academic-study-card [class*="bg-emerald-50"] {
+  background-color: #052e16 !important;
+  border-color: #166534 !important;
+}
+
+html.dark #academic-study-card [class*="bg-amber-50"] {
+  background-color: #1c1005 !important;
+  border-color: #92400e !important;
+}
+
+html.dark #academic-study-card [class*="bg-white"] {
+  background-color: #171717 !important;
+  border-color: #404040 !important;
+}
+
+/* Guess-distribution track: neutral so the filled green bar reads as the value.
+   Kept off Tailwind's bg-slate-100 so the blanket dark override below can't tint it. */
+.guess-dist-track {
+  background-color: #f1f5f9;
+}
+
+html.dark .guess-dist-track {
+  background-color: #171717;
+}
+
+html.dark #grove-modal-card [class*="bg-slate-100"],
+html.dark #grove-modal-card [class*="bg-emerald-100"],
+html.dark [id$="-modal-card"] [class*="bg-slate-100"],
+html.dark [id$="-modal-card"] [class*="bg-emerald-100"] {
+  background-color: #14532d !important;
+  border-color: #047857 !important;
+  color: #ecfdf5 !important;
+}
+
+html.dark #celebration-modal-card .text-slate-900,
+html.dark #academic-study-card .text-slate-900,
+html.dark #grove-story-card .text-slate-900,
+html.dark #grove-modal-card .text-slate-900,
+html.dark [id$="-modal-card"] .text-slate-900,
+html.dark #grove-modal-card .text-slate-800,
+html.dark [id$="-modal-card"] .text-slate-800 {
+  color: #fafafa !important;
+}
+
+html.dark #celebration-modal-card .text-slate-600,
+html.dark #celebration-modal-card .text-slate-500,
+html.dark #academic-study-card .text-slate-600,
+html.dark #academic-study-card .text-slate-500,
+html.dark #grove-story-card .text-slate-600,
+html.dark #grove-modal-card .text-slate-500,
+html.dark #grove-modal-card .text-slate-600,
+html.dark [id$="-modal-card"] .text-slate-500,
+html.dark [id$="-modal-card"] .text-slate-600 {
+  color: #a3a3a3 !important;
+}
+
+html.dark #academic-study-card .text-slate-700,
+html.dark #academic-study-card .text-slate-800 {
+  color: #e5e5e5 !important;
+}
+
+html.dark #grove-modal-card .text-emerald-900,
+html.dark #grove-modal-card .text-emerald-950,
+html.dark #academic-study-card .text-emerald-900,
+html.dark #academic-study-card .text-emerald-950,
+html.dark [id$="-modal-card"] .text-emerald-900,
+html.dark [id$="-modal-card"] .text-emerald-950 {
+  color: #a7f3d0 !important;
+}
+
+html.dark #academic-study-card .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+html.dark #academic-study-card .text-amber-900,
+html.dark #academic-study-card .text-amber-950,
+html.dark #academic-study-card .text-amber-700 {
+  color: #fde68a !important;
+}
+
+/* Keep technique badges readable — paired with emerald-100 bg rule above */
+html.dark [id$="-modal-card"] [class*="bg-emerald-100"].text-emerald-950,
+html.dark [id$="-modal-card"] [class*="bg-emerald-100"] .text-emerald-950 {
+  color: #ecfdf5 !important;
+}
+
+html.dark #grove-modal-card .border-slate-200,
+html.dark #grove-modal-card .border-emerald-100,
+html.dark #grove-modal-card .border-emerald-200,
+html.dark [id$="-modal-card"] .border-slate-200,
+html.dark [id$="-modal-card"] .border-slate-100 {
+  border-color: #262626 !important;
+}
+
+/* Discovery inspect dark mode borders:
+   KEEP — modal frame, top-level cards, labels/pills
+   DROP — nested blocks inside cards (one layer less) */
+html.dark #discovery-modal-card {
+  border-color: #404040 !important;
+}
+
+html.dark #discovery-modal-card .border-b,
+html.dark #discovery-modal-card .border-t {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark #discovery-modal-card .border-slate-200,
+html.dark #discovery-modal-card .border-emerald-200,
+html.dark #discovery-modal-card .border-neutral-700 {
+  border-color: #404040 !important;
+}
+
+html.dark #discovery-modal-card .discovery-nested {
+  border-color: transparent !important;
+}
+
+/* Labels / word chips / technique pills stay outlined */
+html.dark #discovery-modal-card .discovery-nested .border-emerald-200,
+html.dark #discovery-modal-card .discovery-nested .border-emerald-700,
+html.dark #discovery-modal-card .rounded-full.border,
+html.dark #discovery-modal-card .rounded-lg.border.border-emerald-300,
+html.dark #discovery-modal-card .rounded-lg.border.border-emerald-700 {
+  border-color: #047857 !important;
+}
+
+html.dark #discovery-modal-card span.border-emerald-300,
+html.dark #discovery-modal-card span.border-emerald-400,
+html.dark #discovery-modal-card span.border-emerald-600,
+html.dark #discovery-modal-card span.border-emerald-700 {
+  border-color: #047857 !important;
+}
+
+html.dark [id$="-modal-card"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark #library-modal-card .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+
